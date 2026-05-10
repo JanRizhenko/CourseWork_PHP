@@ -1,0 +1,91 @@
+openapi: 3.0.3
+info:
+  title: QuestBooking API
+  version: 1.0.0
+  description: |
+    Documentation for two endpoints used in the current application implementation.
+servers:
+  - url: http://localhost
+    description: Local environment
+
+paths:
+  /auth/login:
+    post:
+      summary: User login
+      description: |
+        Accepts email and password as x-www-form-urlencoded values.
+        On success, creates a user session and returns redirect (302).
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: user@example.com
+                password:
+                  type: string
+                  format: password
+                  example: secret123
+      responses:
+        '302':
+          description: Successful login, redirects to home page or saved route
+        '200':
+          description: Failed login, returns form with error message
+
+  /admin/get-available-time-slots:
+    post:
+      summary: Get available time slots for admin booking edit
+      description: |
+        Returns JSON array of available slots for selected room and date.
+        Endpoint is available for admin users only (session with is_admin=true).
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+                - room_id
+                - date
+              properties:
+                room_id:
+                  type: integer
+                  example: 2
+                date:
+                  type: string
+                  format: date
+                  example: 2026-05-12
+                exclude_booking_id:
+                  type: integer
+                  nullable: true
+                  example: 15
+      responses:
+        '200':
+          description: Successful request
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - "09:00"
+                  - "11:00"
+                  - "15:00"
+        '400':
+          description: Bad request (required parameters are missing)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Invalid request
