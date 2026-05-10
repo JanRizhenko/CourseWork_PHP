@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "QuestBooking - 2 endpoints",
+    "_postman_id": "7e42c611-08c7-4a83-bf56-e66b0f04c5a0",
+    "description": "Collection with two endpoints required for documentation task.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST /auth/login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "email",
+              "value": "user@example.com",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "secret123",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "description": "User login endpoint. On success server returns redirect."
+      },
+      "response": []
+    },
+    {
+      "name": "POST /admin/get-available-time-slots",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "room_id",
+              "value": "2",
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": "2026-05-12",
+              "type": "text"
+            },
+            {
+              "key": "exclude_booking_id",
+              "value": "15",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost/admin/get-available-time-slots",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "admin",
+            "get-available-time-slots"
+          ]
+        },
+        "description": "Returns available slots for booking edit in admin panel."
+      },
+      "response": []
+    }
+  ]
+}
